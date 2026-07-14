@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Home Coach Indore | Learn Computer Skills at Your Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Kalam:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper: #EFE7D6;
+  --paper-2: #E6DCC5;
+  --ink: #22303F;
+  --maroon: #7C2A36;
+  --maroon-dark: #5E1F29;
+  --marigold: #E2932F;
+  --teal: #2E6B67;
+  --rule: #CBB98F;
+  --cream-text: #FBF7EC;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Work Sans', sans-serif;
+  line-height:1.5;
+  overflow-x:hidden;
+}
+h1,h2,h3{
+  font-family:'Fraunces', serif;
+  color:var(--maroon-dark);
+  line-height:1.1;
+}
+.label{ font-family:'Kalam', cursive; }
+a{color:inherit;}
+img,svg{display:block; max-width:100%;}
+
+.wrap{
+  max-width:1120px;
+  margin:0 auto;
+  padding:0 24px;
+}
+
+/* ---------- HEADER ---------- */
+header{
+  position:sticky; top:0; z-index:50;
+  background:var(--paper);
+  border-bottom:2px solid var(--ink);
+}
+.nav{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 24px;
+  max-width:1120px; margin:0 auto;
+  position:relative;
+}
+.brand{
+  display:flex; align-items:center; gap:10px;
+  font-family:'Fraunces', serif;
+  font-weight:700;
+  font-size:1.15rem;
+  color:var(--maroon-dark);
+}
+.brand .dot{
+  width:12px;height:12px;border-radius:50%;
+  background:var(--marigold);
+  display:inline-block;
+}
+.nav-links{
+  display:flex; align-items:center; gap:26px;
+}
+.nav-links a.navlink{
+  text-decoration:none;
+  font-weight:600;
+  font-size:0.92rem;
+  color:var(--ink);
+  padding:6px 2px;
+  border-bottom:2px solid transparent;
+  transition:border-color .15s ease, color .15s ease;
+}
+.nav-links a.navlink:hover,
+.nav-links a.navlink.active{
+  color:var(--maroon-dark);
+  border-color:var(--marigold);
+}
+.nav a.callbtn{
+  background:var(--maroon);
+  color:var(--cream-text);
+  padding:9px 18px;
+  border-radius:4px;
+  font-weight:600;
+  font-size:0.9rem;
+  text-decoration:none;
+  box-shadow:3px 3px 0 var(--ink);
+  transition:transform .15s ease, box-shadow .15s ease;
+  white-space:nowrap;
+}
+.nav a.callbtn:hover{
+  transform:translate(-2px,-2px);
+  box-shadow:5px 5px 0 var(--ink);
+}
+.menu-toggle{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  background:none;
+  border:none;
+  cursor:pointer;
+  padding:6px;
+}
+.menu-toggle span{
+  width:24px; height:2.5px;
+  background:var(--ink);
+  border-radius:2px;
+  transition:transform .2s ease, opacity .2s ease;
+}
+.menu-toggle.open span:nth-child(1){ transform:translateY(7.5px) rotate(45deg); }
+.menu-toggle.open span:nth-child(2){ opacity:0; }
+.menu-toggle.open span:nth-child(3){ transform:translateY(-7.5px) rotate(-45deg); }
+
+/* ---------- HERO ---------- */
+.hero{ padding:64px 0 80px; }
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:48px;
+  align-items:center;
+}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:'Kalam', cursive;
+  font-size:1.05rem;
+  color:var(--teal);
+  margin-bottom:14px;
+}
+.eyebrow::before{
+  content:"";
+  width:26px; height:2px;
+  background:var(--teal);
+  display:inline-block;
+}
+.hero h1{
+  font-size:clamp(2rem, 4.2vw, 3.1rem);
+  font-weight:700;
+  margin-bottom:18px;
+}
+.hero h1 em{ font-style:italic; color:var(--marigold); }
+.hero p.sub{
+  font-size:1.08rem;
+  max-width:46ch;
+  color:#3d4c5a;
+  margin-bottom:28px;
+}
+.hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:13px 24px;
+  border-radius:4px;
+  font-weight:600;
+  text-decoration:none;
+  font-size:0.98rem;
+  border:none;
+  cursor:pointer;
+  font-family:'Work Sans', sans-serif;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn-primary{
+  background:var(--maroon);
+  color:var(--cream-text);
+  box-shadow:4px 4px 0 var(--ink);
+}
+.btn-primary:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink); }
+.btn-secondary{
+  background:transparent;
+  color:var(--maroon-dark);
+  border:2px solid var(--maroon-dark);
+}
+.btn-secondary:hover{ background:var(--maroon-dark); color:var(--cream-text); }
+
+/* notebook cover signature element */
+.notebook{
+  position:relative;
+  background:var(--maroon);
+  border-radius:6px;
+  padding:38px 32px 32px;
+  box-shadow:10px 10px 0 var(--ink);
+  transform:rotate(-2deg);
+  transition:transform .3s ease;
+}
+.notebook:hover{ transform:rotate(0deg); }
+.notebook::before{
+  content:"";
+  position:absolute; left:-10px; top:20px; bottom:20px; width:20px;
+  background-image: radial-gradient(circle, var(--paper) 3px, transparent 3.5px);
+  background-size:20px 22px;
+  background-repeat:repeat-y;
+}
+.tape{
+  position:absolute; top:-14px; left:50%;
+  transform:translateX(-50%) rotate(-3deg);
+  width:120px; height:34px;
+  background:rgba(226, 147, 47, 0.55);
+  border:1px solid rgba(226,147,47,0.7);
+}
+.label-card{
+  background:var(--cream-text);
+  border-radius:2px;
+  padding:22px 22px 26px;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+}
+.label-line{
+  display:flex; align-items:baseline; gap:8px;
+  border-bottom:1.5px dotted #94897a;
+  padding:9px 0;
+  font-size:0.95rem;
+}
+.label-line span.tag{
+  font-family:'Work Sans';
+  font-weight:600;
+  color:#6b5f4d;
+  min-width:64px;
+  font-size:0.78rem;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+.label-line span.val{
+  font-family:'Kalam', cursive;
+  font-size:1.15rem;
+  color:var(--maroon-dark);
+}
+.doodle-row{
+  display:flex; justify-content:space-between; margin-top:18px;
+  font-size:1.4rem;
+}
+
+/* ---------- SECTION HEADS ---------- */
+section{ padding:64px 0; }
+.section-head{
+  max-width:640px;
+  margin:0 auto 40px;
+  text-align:center;
+}
+.section-head .eyebrow{ justify-content:center; }
+.section-head h2{ font-size:clamp(1.7rem, 3vw, 2.3rem); }
+.section-head p{ color:#4a5865; margin-top:10px; }
+
+/* ---------- COURSES (chapter tabs) ---------- */
+.courses{
+  background:var(--paper-2);
+  border-top:2px solid var(--ink);
+  border-bottom:2px solid var(--ink);
+}
+.course-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:22px;
+}
+.course-card{
+  position:relative;
+  background:var(--cream-text);
+  border-radius:0 8px 8px 8px;
+  padding:26px 20px 22px;
+  border:1.5px solid var(--ink);
+  transition:transform .2s ease, box-shadow .2s ease;
+  cursor:pointer;
+}
+.course-card::before{
+  content:attr(data-num);
+  position:absolute; top:-18px; left:-1.5px;
+  font-family:'Kalam', cursive;
+  font-weight:700;
+  color:var(--cream-text);
+  background:var(--tab-color, var(--teal));
+  padding:5px 14px 6px;
+  border-radius:6px 6px 0 0;
+  font-size:0.85rem;
+  border:1.5px solid var(--ink);
+  border-bottom:none;
+}
+.course-card:hover,
+.course-card.picked{
+  transform:translateY(-4px);
+  box-shadow:4px 6px 0 var(--ink);
+}
+.course-card.picked{
+  outline:2.5px solid var(--marigold);
+}
+.course-card h3{ font-size:1.15rem; margin-bottom:6px; }
+.course-card p{ font-size:0.9rem; color:#52606c; }
+
+/* ---------- FEES (marksheet) ---------- */
+.fees-table{
+  width:100%;
+  border-collapse:collapse;
+  background:var(--cream-text);
+  border:2px solid var(--ink);
+  font-size:0.98rem;
+}
+.fees-table th{
+  background:var(--maroon);
+  color:var(--cream-text);
+  font-family:'Fraunces', serif;
+  font-weight:600;
+  text-align:left;
+  padding:14px 18px;
+}
+.fees-table td{
+  padding:16px 18px;
+  border-top:1px dotted #a9987a;
+}
+.fees-table tr:hover td{ background:rgba(226,147,47,0.08); }
+.fees-table td.price{
+  font-family:'Kalam', cursive;
+  font-size:1.2rem;
+  color:var(--maroon-dark);
+  white-space:nowrap;
+}
+.fees-note{
+  margin-top:16px;
+  font-size:0.88rem;
+  color:#5a6773;
+  font-style:italic;
+}
+
+/* ---------- WHY CHOOSE (grid) ---------- */
+.why-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:20px;
+}
+.why-item{ text-align:center; padding:22px 14px; }
+.why-item .icon{ font-size:1.8rem; margin-bottom:10px; }
+.why-item h4{
+  font-family:'Fraunces', serif;
+  font-size:1rem;
+  color:var(--maroon-dark);
+  margin-bottom:4px;
+}
+.why-item p{ font-size:0.85rem; color:#57646f; }
+
+/* ---------- WHO CAN JOIN (badges) ---------- */
+.who-wrap{ display:flex; flex-wrap:wrap; gap:14px; justify-content:center; }
+.badge{
+  display:flex; align-items:center; gap:8px;
+  background:var(--cream-text);
+  border:1.5px solid var(--ink);
+  padding:10px 18px;
+  border-radius:30px;
+  font-weight:600;
+  font-size:0.92rem;
+}
+
+/* ---------- SERVICE AREA ---------- */
+.area-box{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:36px;
+  align-items:center;
+  background:var(--teal);
+  color:var(--cream-text);
+  border-radius:8px;
+  padding:40px;
+}
+.area-box h2{ color:var(--cream-text); }
+.area-box p{ color:#dff0ee; }
+.pin-illust{ display:flex; justify-content:center; }
+
+/* ---------- CONTACT / BOOKING ---------- */
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:28px;
+}
+.contact-card{
+  background:var(--cream-text);
+  border:1.5px solid var(--ink);
+  border-radius:8px;
+  padding:30px;
+}
+.contact-card h3{ margin-bottom:14px; font-size:1.2rem; }
+.contact-row{
+  display:flex; align-items:center; gap:10px;
+  padding:9px 0;
+  font-size:1rem;
+}
+.contact-row a{
+  text-decoration:none;
+  font-weight:600;
+  color:var(--maroon-dark);
+  border-bottom:2px solid var(--marigold);
+}
+.copy-hint{
+  font-size:0.72rem;
+  color:var(--teal);
+  font-weight:600;
+  cursor:pointer;
+  border:none;
+  background:none;
+  padding:0;
+  text-decoration:underline;
+}
+
+/* booking form */
+.field{
+  margin-bottom:14px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.field label{
+  font-size:0.82rem;
+  font-weight:600;
+  color:#4a5865;
+}
+.field input,
+.field select{
+  font-family:'Work Sans', sans-serif;
+  font-size:0.95rem;
+  padding:10px 12px;
+  border:1.5px solid var(--rule);
+  border-radius:4px;
+  background:var(--paper);
+  color:var(--ink);
+}
+.field input:focus,
+.field select:focus{
+  border-color:var(--maroon);
+  outline:none;
+}
+.field.error input,
+.field.error select{ border-color:var(--maroon); }
+.field .err-msg{
+  font-size:0.76rem;
+  color:var(--maroon);
+  min-height:14px;
+}
+.form-status{
+  margin-top:12px;
+  font-size:0.85rem;
+  font-weight:600;
+  min-height:18px;
+}
+.form-status.success{ color:var(--teal); }
+
+/* ---------- FOOTER ---------- */
+footer{
+  background:var(--ink);
+  color:var(--paper);
+  padding:38px 0 28px;
+  text-align:center;
+}
+footer .tagline{
+  font-family:'Fraunces', serif;
+  font-style:italic;
+  font-size:1.3rem;
+  color:var(--marigold);
+  margin-bottom:8px;
+}
+footer .sub{ font-size:0.85rem; color:#c7cdd2; }
+
+/* ---------- BACK TO TOP ---------- */
+.to-top{
+  position:fixed;
+  bottom:22px; right:22px;
+  width:44px; height:44px;
+  border-radius:50%;
+  background:var(--maroon);
+  color:var(--cream-text);
+  border:none;
+  font-size:1.2rem;
+  cursor:pointer;
+  box-shadow:3px 3px 0 var(--ink);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease, transform .15s ease;
+  z-index:60;
+}
+.to-top.show{ opacity:1; pointer-events:auto; }
+.to-top:hover{ transform:translateY(-3px); }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 860px){
+  .hero-grid{ grid-template-columns:1fr; }
+  .course-grid{ grid-template-columns:1fr 1fr; }
+  .why-grid{ grid-template-columns:1fr 1fr; }
+  .area-box{ grid-template-columns:1fr; text-align:center; }
+  .contact-grid{ grid-template-columns:1fr; }
+  .notebook{ transform:rotate(0); }
+
+  .menu-toggle{ display:flex; }
+  .nav-links{
+    position:absolute;
+    top:100%; left:0; right:0;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:0;
+    background:var(--paper);
+    border-bottom:2px solid var(--ink);
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .25s ease;
+  }
+  .nav-links.open{ max-height:260px; }
+  .nav-links a.navlink{
+    width:100%;
+    padding:14px 24px;
+    border-bottom:1px solid var(--rule);
+  }
+}
+@media (max-width: 540px){
+  .course-grid{ grid-template-columns:1fr; }
+  .why-grid{ grid-template-columns:1fr 1fr; }
+  .nav .brand span.txt{ font-size:0.95rem; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; }
+}
+
+:focus-visible{
+  outline:3px solid var(--marigold);
+  outline-offset:2px;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand"><span class="dot"></span><span class="txt">Computer Home Coach <span style="color:var(--marigold)">Indore</span></span></div>
+    <div class="nav-links" id="nav-links">
+      <a class="navlink" href="#courses">Courses</a>
+      <a class="navlink" href="#fees">Fees</a>
+      <a class="navlink" href="#contact">Book / Contact</a>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <a class="callbtn" href="tel:+917649030241">📞 Call Now</a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Home-visit computer classes in Indore</div>
+      <h1>Learn computer skills <em>at your own home</em>, at your own pace.</h1>
+      <p class="sub">No travelling to an institute, no crowded batches. A teacher comes to your door for personal, practical, career-focused training — from your very first click to job-ready skills.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://wa.me/917649030241" target="_blank" rel="noopener">💬 WhatsApp to Book</a>
+        <a class="btn btn-secondary" href="#fees">See Course Fees</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="notebook">
+        <div class="tape"></div>
+        <div class="label-card">
+          <div class="label-line"><span class="tag">Name</span><span class="val">Computer Home Coach</span></div>
+          <div class="label-line"><span class="tag">Subject</span><span class="val">Basic Computer to Advanced</span></div>
+          <div class="label-line"><span class="tag">Class</span><span class="val">Your Home, Indore</span></div>
+          <div class="label-line"><span class="tag">Teacher</span><span class="val">Visits You, 1-to-1</span></div>
+          <div class="doodle-row">
+            <span title="Word">📝</span>
+            <span title="Excel">📊</span>
+            <span title="PowerPoint">📽️</span>
+            <span title="Photoshop">🎨</span>
+            <span title="CorelDRAW">🖌️</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="courses" id="courses">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Courses we teach</div>
+      <h2>Pick a subject, we'll bring the classroom</h2>
+      <p>Every course is taught hands-on, on your own computer. Tap a course to jump straight to booking.</p>
+    </div>
+    <div class="course-grid">
+      <div class="course-card" data-num="Ch.1" data-course="Basic Computer" style="--tab-color:var(--teal)">
+        <h3>Basic Computer</h3>
+        <p>Files, folders, internet, typing and everyday digital confidence for absolute beginners.</p>
+      </div>
+      <div class="course-card" data-num="Ch.2" data-course="MS Word" style="--tab-color:var(--marigold)">
+        <h3>MS Word</h3>
+        <p>Letters, resumes, formatting and documents that look professional every time.</p>
+      </div>
+      <div class="course-card" data-num="Ch.3" data-course="MS Excel" style="--tab-color:var(--maroon)">
+        <h3>MS Excel</h3>
+        <p>Formulas, tables and reports — the spreadsheet skills every job asks for.</p>
+      </div>
+      <div class="course-card" data-num="Ch.4" data-course="MS PowerPoint" style="--tab-color:var(--teal)">
+        <h3>MS PowerPoint</h3>
+        <p>Build clean, confident presentations for school, college or work.</p>
+      </div>
+      <div class="course-card" data-num="Ch.5" data-course="Adobe Photoshop" style="--tab-color:var(--marigold)">
+        <h3>Adobe Photoshop</h3>
+        <p>Photo editing and design basics, taught practically, project by project.</p>
+      </div>
+      <div class="course-card" data-num="Ch.6" data-course="CorelDRAW" style="--tab-color:var(--maroon)">
+        <h3>CorelDRAW</h3>
+        <p>Vector design fundamentals for posters, logos and print-ready work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fees">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Course fees</div>
+      <h2>Simple, home-visit pricing</h2>
+      <p>One teacher, one home. Choose what fits your household or a small group of friends.</p>
+    </div>
+    <table class="fees-table">
+      <thead>
+        <tr><th>Batch size</th><th>Fee</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>👤 1 Student (home visit)</td><td class="price">₹2,000 / month</td></tr>
+        <tr><td>👥 2 Students (same home)</td><td class="price">₹3,000 / month (total)</td></tr>
+        <tr><td>👨‍👩‍👧‍👦 3–5 Students (small batch)</td><td class="price">₹1,500 / student / month</td></tr>
+      </tbody>
+    </table>
+    <p class="fees-note">Fees are for home-visit, 1-to-1 or small-batch coaching. Ask us for timing and course-duration details.</p>
+  </div>
+</section>
+
+<section class="courses">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Why choose us</div>
+      <h2>Coaching built around you</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item"><div class="icon">🏠</div><h4>Teacher visits home</h4><p>No commute, no institute fees.</p></div>
+      <div class="why-item"><div class="icon">👨‍🏫</div><h4>Personal attention</h4><p>1-to-1 or small-batch only.</p></div>
+      <div class="why-item"><div class="icon">📖</div><h4>100% practical</h4><p>Learn by doing, not just watching.</p></div>
+      <div class="why-item"><div class="icon">🕒</div><h4>Flexible timing</h4><p>Classes that fit your schedule.</p></div>
+      <div class="why-item"><div class="icon">📚</div><h4>Beginner to advanced</h4><p>Start anywhere, grow steadily.</p></div>
+      <div class="why-item"><div class="icon">📝</div><h4>Notes & assignments</h4><p>Practice material you keep.</p></div>
+      <div class="why-item"><div class="icon">🎓</div><h4>Certificate guidance</h4><p>Support towards recognised certification.</p></div>
+      <div class="why-item"><div class="icon">💼</div><h4>Job-oriented</h4><p>Skills that show up on your resume.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Who can join</div>
+      <h2>Made for every kind of learner</h2>
+    </div>
+    <div class="who-wrap">
+      <div class="badge">🎒 School Students</div>
+      <div class="badge">🎓 College Students</div>
+      <div class="badge">💼 Job Seekers</div>
+      <div class="badge">👨‍💻 Working Professionals</div>
+      <div class="badge">👩 Beginners</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="area-box">
+      <div>
+        <div class="eyebrow" style="color:var(--marigold)">Service area</div>
+        <h2>Home computer classes across Indore</h2>
+        <p>Wherever you are in Indore, Madhya Pradesh, we can bring a teacher to your doorstep.</p>
+      </div>
+      <div class="pin-illust">
+        <svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="90" cy="90" r="78" stroke="var(--cream-text)" stroke-width="2" stroke-dasharray="6 8" opacity="0.5"/>
+          <path d="M90 40 C60 40 45 65 45 88 C45 118 90 150 90 150 C90 150 135 118 135 88 C135 65 120 40 90 40 Z" fill="var(--marigold)"/>
+          <circle cx="90" cy="88" r="18" fill="var(--teal)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Book your class</div>
+      <h2>Get in touch</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>📞 Contact us directly</h3>
+        <div class="contact-row">
+          📱 Call / WhatsApp: <a href="tel:+917649030241">+91 76490 30241</a>
+          <button class="copy-hint" data-copy="+917649030241">copy</button>
+        </div>
+        <div class="contact-row">
+          📧 Email: <a href="mailto:computerhomecoachindore@gmail.com">computerhomecoachindore@gmail.com</a>
+          <button class="copy-hint" data-copy="computerhomecoachindore@gmail.com">copy</button>
+        </div>
+        <div class="hero-ctas" style="margin-top:18px;">
+          <a class="btn btn-primary" href="https://wa.me/917649030241" target="_blank" rel="noopener">💬 Message on WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <h3>📩 Quick booking form</h3>
+        <p style="font-size:0.88rem;color:#5a6773;margin-bottom:16px;">Fill this in — it opens WhatsApp with your details ready to send.</p>
+        <form id="booking-form" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Priya Sharma">
+            <span class="err-msg"></span>
+          </div>
+          <div class="field">
+            <label for="area">Your area in Indore</label>
+            <input type="text" id="area" name="area" placeholder="e.g. Vijay Nagar">
+            <span class="err-msg"></span>
+          </div>
+          <div class="field">
+            <label for="course">Course</label>
+            <select id="course" name="course">
+              <option value="">Choose a course…</option>
+              <option value="Basic Computer">Basic Computer</option>
+              <option value="MS Word">MS Word</option>
+              <option value="MS Excel">MS Excel</option>
+              <option value="MS PowerPoint">MS PowerPoint</option>
+              <option value="Adobe Photoshop">Adobe Photoshop</option>
+              <option value="CorelDRAW">CorelDRAW</option>
+            </select>
+            <span class="err-msg"></span>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Send via WhatsApp</button>
+          <div class="form-status" id="form-status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="tagline">"Learn at Home, Grow at Your Pace."</div>
+    <div class="sub">Computer Home Coach Indore — Professional Home Computer Classes in Indore, Madhya Pradesh.</div>
+  </div>
+</footer>
+
+<button class="to-top" aria-label="Back to top">↑</button>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* ---------- Mobile nav toggle ---------- */
+  var menuToggle = document.querySelector('.menu-toggle');
+  var navLinks = document.querySelector('.nav-links');
+
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', function () {
+      var isOpen = navLinks.classList.toggle('open');
+      menuToggle.classList.toggle('open', isOpen);
+      menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    // close menu after a link is tapped (mobile)
+    navLinks.querySelectorAll('a.navlink').forEach(function (link) {
+      link.addEventListener('click', function () {
+        navLinks.classList.remove('open');
+        menuToggle.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  /* ---------- Highlight active section in nav on scroll ---------- */
+  var sections = document.querySelectorAll('section[id]');
+  var navAnchors = document.querySelectorAll('.nav-links a.navlink');
+
+  function setActiveLink() {
+    var scrollPos = window.scrollY + 120;
+    sections.forEach(function (section) {
+      var top = section.offsetTop;
+      var bottom = top + section.offsetHeight;
+      var id = section.getAttribute('id');
+      var link = document.querySelector('.nav-links a[href="#' + id + '"]');
+      if (!link) return;
+      if (scrollPos >= top && scrollPos < bottom) {
+        navAnchors.forEach(function (a) { a.classList.remove('active'); });
+        link.classList.add('active');
+      }
+    });
+  }
+  window.addEventListener('scroll', setActiveLink);
+  setActiveLink();
+
+  /* ---------- Back to top button ---------- */
+  var toTopBtn = document.querySelector('.to-top');
+  if (toTopBtn) {
+    window.addEventListener('scroll', function () {
+      toTopBtn.classList.toggle('show', window.scrollY > 500);
+    });
+    toTopBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* ---------- Click a course card to pre-select it in the booking form ---------- */
+  var courseCards = document.querySelectorAll('.course-card[data-course]');
+  var courseSelect = document.getElementById('course');
+
+  courseCards.forEach(function (card) {
+    card.addEventListener('click', function () {
+      courseCards.forEach(function (c) { c.classList.remove('picked'); });
+      card.classList.add('picked');
+      if (courseSelect) {
+        courseSelect.value = card.getAttribute('data-course');
+      }
+      var bookingSection = document.getElementById('contact');
+      if (bookingSection) {
+        bookingSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  /* ---------- Copy phone / email to clipboard ---------- */
+  document.querySelectorAll('.copy-hint').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(function () {
+        var original = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = original; }, 1500);
+      }).catch(function () {
+        // clipboard API unavailable, fail silently
+      });
+    });
+  });
+
+  /* ---------- Booking form: validate, then open WhatsApp with a pre-filled message ---------- */
+  var form = document.getElementById('booking-form');
+  var statusEl = document.getElementById('form-status');
+  var WHATSAPP_NUMBER = '917649030241';
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var nameField = document.getElementById('name');
+      var areaField = document.getElementById('area');
+      var courseField = document.getElementById('course');
+
+      var name = nameField.value.trim();
+      var area = areaField.value.trim();
+      var course = courseField.value;
+
+      var valid = true;
+      [
+        [nameField, name.length > 0, 'Please enter your name.'],
+        [areaField, area.length > 0, 'Please enter your area in Indore.'],
+        [courseField, course.length > 0, 'Please choose a course.']
+      ].forEach(function (item) {
+        var field = item[0];
+        var ok = item[1];
+        var msg = item[2];
+        var wrap = field.closest('.field');
+        var errEl = wrap.querySelector('.err-msg');
+        if (!ok) {
+          valid = false;
+          wrap.classList.add('error');
+          if (errEl) errEl.textContent = msg;
+        } else {
+          wrap.classList.remove('error');
+          if (errEl) errEl.textContent = '';
+        }
+      });
+
+      if (!valid) {
+        statusEl.textContent = 'Please fill in the highlighted fields.';
+        statusEl.classList.remove('success');
+        return;
+      }
+
+      var message =
+        'Hi! I would like to book a class.%0A' +
+        'Name: ' + name + '%0A' +
+        'Area: ' + area + '%0A' +
+        'Course: ' + course;
+
+      var waLink = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + message;
+
+      statusEl.textContent = 'Opening WhatsApp with your details filled in…';
+      statusEl.classList.add('success');
+
+      window.open(waLink, '_blank');
+      form.reset();
+      courseCards.forEach(function (c) { c.classList.remove('picked'); });
+    });
+  }
+
+});
+
+</script>
+</body>
+</html>
